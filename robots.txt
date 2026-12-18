@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://felicitapilates.com.br/sitemap.xml
