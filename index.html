@@ -124,40 +124,71 @@ header.top.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(36
 .nums span{display:block;margin-top:8px;color:#CFDCC3;font-size:.95rem;line-height:1.4}
 @media(max-width:980px){.nums ul{grid-template-columns:repeat(2,minmax(0,1fr))}.nums li:last-child{grid-column:1/-1}}
 
-/* método + mapa do corpo */
-.metodo{background:var(--sage)}
+/* método: corpo em 3D */
+.metodo{background:radial-gradient(120% 80% at 20% 0%,#EEF3E7 0%,var(--sage) 55%,#D9E4CC 100%);position:relative;overflow:hidden}
 .metodo .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .metodo .head p{color:var(--soft)}
 @media(max-width:860px){.metodo .head{grid-template-columns:1fr}}
-.corpo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:44px;background:var(--bg);border-radius:32px;padding:clamp(20px,3.5vw,44px);align-items:center}
-.fig{position:relative;max-width:320px;margin:0 auto;width:100%}
-.fig svg{width:100%;height:auto;display:block}
-.fig .silh{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.fig .zona{fill:var(--accent);opacity:0;transition:opacity .4s}
-.fig .zona.on{opacity:.18}
-.hot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.hot i{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(165,81,62,.18);transition:transform .3s}
-.hot::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);animation:onda 2.4s infinite}
-.hot[aria-pressed=true] i{transform:scale(1.35);background:var(--ink);box-shadow:0 0 0 6px rgba(36,54,28,.15)}
-.hot[aria-pressed=true]::after{border-color:var(--ink)}
-@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.area{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #C5CFB9;background:#fff;color:var(--ink);font:600 .95rem var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.area[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.ainfo h3{font-size:clamp(1.6rem,2.8vw,2.1rem)}
-.ainfo .t{color:var(--soft);margin:12px 0 18px;max-width:34em}
-.dia{display:flex;gap:12px;align-items:flex-start;background:var(--sage);border-radius:18px;padding:14px 16px;margin-bottom:20px}
-.dia svg{flex:none;margin-top:3px}
-.dia b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
-.ainfo .fine{font-size:.88rem;color:var(--mute);margin-top:14px}
-.fade-in{animation:fadeIn .45s var(--ease)}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:800px){.corpo{grid-template-columns:1fr}.fig{max-width:240px}}
-.aula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:44px;align-items:center}
+.stage{position:relative;aspect-ratio:4/5;border-radius:36px;overflow:hidden;background:radial-gradient(70% 55% at 50% 38%,#FFFFFF 0%,#F4F1E8 45%,#E4EBDA 100%);box-shadow:inset 0 0 0 1px rgba(36,54,28,.06),0 40px 80px -50px rgba(36,54,28,.55)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;z-index:1}
+.stage .hint,.stage .tagx,.lbl3d{z-index:2}
+.stage canvas:active{cursor:grabbing}
+.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.stage.ready .poster{opacity:0;pointer-events:none}
+.stage .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(246,242,234,.92);border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:600;color:var(--soft);display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none}
+.stage .tagx{position:absolute;left:16px;top:16px;font:700 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:rgba(255,255,255,.75);padding:6px 10px;border-radius:999px}
+.lbl3d{position:absolute;left:0;top:0;font:600 .78rem var(--sans);color:var(--ink);background:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(36,54,28,.4);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;margin-top:-12px}
+.lbl3d::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+.stage.show-lbl .lbl3d{opacity:1}
+.cats{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cat{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;border:1.5px solid rgba(36,54,28,.12);background:rgba(255,255,255,.6);color:var(--ink);font:600 .98rem var(--sans);text-align:left;cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.cat:hover{transform:translateY(-2px);border-color:var(--green)}
+.cat i{font:italic 400 .95rem var(--serif);color:var(--green);width:24px;flex:none}
+.cat[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat[aria-pressed=true] i{color:var(--leaf)}
+.cinfo{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border-radius:28px;padding:clamp(20px,3vw,32px);min-height:330px}
+.cinfo h3{font-size:clamp(1.7rem,2.8vw,2.3rem)}
+.cinfo .t{color:var(--soft);margin:12px 0 18px}
+.cinfo .rows{display:grid;gap:10px;margin-bottom:20px}
+.cinfo .row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;border-top:1px solid rgba(36,54,28,.1);padding-top:10px}
+.cinfo .row b{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.cinfo .fine{font-size:.85rem;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.stage{max-width:520px;margin:0 auto;width:100%;aspect-ratio:1/1.05}}
+@media(max-width:480px){.cats{grid-template-columns:1fr 1fr}.cat{font-size:.9rem;padding:8px 10px;min-height:52px}.cinfo .row{grid-template-columns:1fr;gap:2px}}
+.aula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .aula div{background:rgba(255,255,255,.55);border-radius:22px;padding:20px 22px}
 .aula b{font:400 1.3rem var(--serif);display:block;margin-bottom:4px}
 .aula p{color:var(--soft);font-size:.98rem}
 @media(max-width:800px){.aula{grid-template-columns:1fr}}
+
+/* Pilates em movimento */
+.movimento{background:var(--ink);color:var(--bg);overflow:hidden}
+.movimento .kicker{color:var(--leaf)}
+.movimento h2{color:#fff}.movimento h2 em{color:#C7D6B8}
+.movimento .lede{color:#CFDCC3}
+.mov{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:40px;align-items:start}
+.mola ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.mola li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border-top:1px solid rgba(199,214,184,.15);padding-top:12px;color:#DCE6D2;font-size:.95rem}
+.mola li b{display:block;color:#fff;font-weight:600}
+.mola li i{width:34px;height:34px;border-radius:50%;background:rgba(143,174,107,.18);display:flex;align-items:center;justify-content:center;font:italic 400 1rem var(--serif);color:var(--leaf)}
+.mola{background:linear-gradient(160deg,#2E4424,#1E2E17);border-radius:30px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 0 0 1px rgba(199,214,184,.12)}
+.mola svg{width:100%;height:auto}
+.mola .fase{display:flex;gap:8px}
+.mola .fase span{flex:1;text-align:center;padding:8px;border-radius:999px;font-size:.86rem;font-weight:600;color:#9FB28E;border:1px solid rgba(199,214,184,.2);transition:background .3s,color .3s}
+.mola .fase span.on{background:var(--leaf);color:var(--ink);border-color:var(--leaf)}
+.mola p{color:#DCE6D2;font-size:.98rem}
+.mola h3{color:#fff;font-size:1.6rem}
+.reel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.clip{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:9/13;background:#1b2615}
+.clip video{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.clip:hover video{transform:scale(1.07)}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(16,26,12,.85));color:#fff}
+.clip figcaption b{display:block;font:400 1.15rem var(--serif)}
+.clip figcaption span{font-size:.84rem;color:#CFDCC3}
+.clip .pp{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(246,242,234,.9);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mov-note{margin-top:18px;font-size:.9rem;color:#9FB28E}
+@media(max-width:900px){.mov{grid-template-columns:1fr}.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*clamp(18px,4vw,48px));padding:0 clamp(18px,4vw,48px) 6px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}.clip{flex:0 0 62%;scroll-snap-align:start}}
 
 /* nome */
 .nome{padding:clamp(64px,9vw,120px) 0 0;text-align:center;overflow:hidden}
@@ -242,16 +273,16 @@ header.top.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(36
 @media(max-width:480px){.items li{grid-template-columns:1fr}.items .side{flex-direction:row;justify-content:space-between;align-items:center;width:100%}}
 
 /* espaço */
-.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:minmax(200px,24vw);gap:14px;margin-top:30px}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:minmax(220px,22vw);gap:14px;margin-top:30px}
 .gal>*{border-radius:24px;overflow:hidden;position:relative;margin:0;background:var(--sage);width:100%;min-height:100%}
-.gal .g1{grid-column:1;grid-row:1}.gal .g2{grid-column:2;grid-row:1/3}.gal .g3{grid-column:3;grid-row:1/3}.gal .g4{grid-column:1;grid-row:2}
+.gal .g1{grid-column:1;grid-row:1}.gal .g3{grid-column:2;grid-row:1/3}.gal .g4{grid-column:1;grid-row:2}
 .gal img,.gal video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.gal .g2 video,.gal .g3 .vbox{position:absolute;inset:0;width:100%;height:100%}
+.gal .g3 .vbox{position:absolute;inset:0;width:100%;height:100%}
 .gal button.zoom{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
 .gal button.zoom:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .gal>*:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(246,242,234,.94);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;pointer-events:none}
-@media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.gal .g1,.gal .g4{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}.gal .g2,.gal .g3{grid-column:auto;grid-row:auto;aspect-ratio:9/15}}
+@media(max-width:860px){.gal{grid-template-columns:1fr;grid-auto-rows:auto}.gal .g1,.gal .g4{grid-column:1;grid-row:auto;aspect-ratio:16/10}.gal .g3{grid-column:1;grid-row:auto;aspect-ratio:4/5}}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh}
 dialog.lb::backdrop{background:rgba(20,32,16,.86)}
 dialog.lb img{max-width:100%;max-height:84vh;border-radius:18px}
@@ -334,10 +365,44 @@ footer .dason span{opacity:.7;font-weight:400}
 .feli.open~.wa-fab{opacity:0;pointer-events:none}
 .feli-btn{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 22px 0 10px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 1rem var(--sans);cursor:pointer;box-shadow:0 12px 30px rgba(36,54,28,.35)}
 .av{width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--green);display:flex;align-items:center;justify-content:center;font:italic 500 1.3rem var(--serif);flex:none}
-.nudge{position:fixed;right:18px;bottom:160px;z-index:55;max-width:250px;background:#fff;border-radius:18px 18px 6px 18px;padding:14px 40px 14px 16px;box-shadow:0 16px 40px -14px rgba(36,54,28,.45);font-size:.95rem;line-height:1.4;display:none}
-.nudge.show{display:block;animation:fadeIn .5s var(--ease)}
-.nudge button.x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:transparent;font-size:1.3rem;color:var(--mute);cursor:pointer;border-radius:50%}
-.nudge button.go{all:unset;cursor:pointer;color:var(--green);font-weight:700;display:inline-block;margin-top:6px;border-bottom:1.5px solid var(--leaf)}
+.invite{position:fixed;left:22px;bottom:22px;z-index:58;width:min(340px,calc(100vw - 28px));background:var(--bg);border-radius:26px;box-shadow:0 30px 70px -24px rgba(20,32,16,.55);overflow:hidden;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .45s}
+.invite.show{transform:none;opacity:1;pointer-events:auto}
+.invite .ph{height:120px;background:center/cover no-repeat;position:relative}
+.invite .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(246,242,234,1))}
+.invite .bd{padding:4px 22px 22px;position:relative}
+.invite h3{font-size:1.5rem;margin-bottom:6px}
+.invite p{color:var(--soft);font-size:.95rem;margin-bottom:14px}
+.invite .row{display:flex;gap:8px;flex-wrap:wrap}
+.invite .btn{min-height:46px;padding:0 18px;font-size:.95rem}
+.invite .x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(246,242,234,.92);font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.mbar{display:none}
+@media(max-width:760px){
+ .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:52;gap:8px;padding:8px;background:rgba(36,54,28,.94);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 16px 40px -12px rgba(20,32,16,.6);transform:translateY(130%);transition:transform .45s var(--ease)}
+ .mbar.show{transform:none}
+ .mbar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;text-decoration:none;font-weight:700}
+ .mbar .ag{flex:1;background:var(--accent);color:#fff;font-size:1rem}
+ .mbar .wz{width:50px;background:#25D366;flex:none}
+ .wa-fab{display:none}
+ .feli-btn{bottom:80px;right:14px;min-height:54px}
+ .feli{bottom:144px}
+ .invite{left:10px;right:10px;width:auto;bottom:80px}
+ footer{padding-bottom:110px}
+}
+.abertura{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease),visibility .7s}
+.abertura img{width:150px;height:auto;opacity:0;transform:scale(.94);animation:introLogo 1s var(--ease) .05s forwards}
+.abertura p{font:italic 300 1.35rem var(--serif);color:var(--soft);opacity:0;animation:fadeIn .8s var(--ease) .45s forwards}
+.abertura svg{width:180px;height:30px}
+.abertura path{stroke-dasharray:240;stroke-dashoffset:240;animation:desenha 1.1s ease-out .2s forwards}
+.abertura.out{opacity:0;visibility:hidden}
+@keyframes introLogo{to{opacity:1;transform:none}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.js .reveal-img{clip-path:inset(10% 8% 10% 8% round 28px);transition:clip-path 1.3s var(--ease)}
+.js .reveal-img.in{clip-path:inset(0 0 0 0 round 0)}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:-1}
+.hero .b1{width:420px;height:420px;background:#DCE7CF;right:4%;top:6%;animation:flutua 14s ease-in-out infinite}
+.hero .b2{width:300px;height:300px;background:#F4DED6;right:28%;bottom:-6%;animation:flutua 18s ease-in-out infinite reverse}
+@keyframes flutua{50%{transform:translate(-26px,18px) scale(1.06)}}
+.hero{isolation:isolate}
 .feli{position:fixed;right:18px;bottom:90px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 120px));background:var(--bg);border-radius:24px;box-shadow:0 20px 60px rgba(20,32,16,.35);display:none;flex-direction:column;overflow:hidden}
 .feli.open{display:flex;animation:fadeIn .35s var(--ease)}
 .fhead{background:var(--ink);color:var(--bg);padding:14px 14px 14px 16px;display:flex;align-items:center;gap:10px}
@@ -358,20 +423,21 @@ footer .dason span{opacity:.7;font-weight:400}
 .fform input{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--line);padding:0 16px;font:16px var(--sans);background:var(--bg);color:var(--ink)}
 .fform button{width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .wa{display:inline-flex;margin-top:8px;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
-@media(max-width:480px){.feli-btn .lbl{display:none}.feli-btn{padding:0 10px}.wa-fab{right:20px;bottom:88px;width:56px;height:56px}.nudge{bottom:154px;right:14px}}
+@media(max-width:480px){.feli-btn .lbl{display:none}.feli-btn{padding:0 8px}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal,.js .stagger>*{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}.media .linha{stroke-dashoffset:0}.marq ul{flex-wrap:wrap;width:auto;justify-content:center;gap:10px 44px}.marq li[aria-hidden]{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal,.js .stagger>*{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}.media .linha{stroke-dashoffset:0}.marq ul{flex-wrap:wrap;width:auto;justify-content:center;gap:10px 44px}.marq li[aria-hidden]{display:none}.abertura{display:none}.js .reveal-img{clip-path:none}.hero .blob{display:none}}
 </style>
 </head>
 <body>
 <a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<div class="abertura" id="intro" aria-hidden="true"><img src="m/logo.svg" alt=""><svg viewBox="0 0 180 30" fill="none"><path d="M4 22 C 40 26, 60 6, 92 12 S 150 26, 176 8" stroke="#8FAE6B" stroke-width="2.5" stroke-linecap="round"/></svg><p>Bem-vindo ao Felicitá</p></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="top" id="topbar">
 <div class="wrap">
 <a class="logo" href="#topo" aria-label="Felicitá Studio Pilates, início"><img src="m/logo.svg" alt="Felicitá Pilates" width="88" height="56"></a>
 <nav id="nav" aria-label="Principal">
-<a href="#pilates">O método</a><a href="#neuclecia">Quem cuida</a><a href="#depoimentos">Depoimentos</a><a href="#tratamentos">Tratamentos</a><a href="#espaco">O espaço</a><a href="#contato">Contato</a>
+<a href="#pilates">O método</a><a href="#movimento">Em movimento</a><a href="#neuclecia">Quem cuida</a><a href="#depoimentos">Depoimentos</a><a href="#tratamentos">Tratamentos</a><a href="#contato">Contato</a>
 </nav>
 <div class="tools">
 <button class="aplus" id="aplus" type="button" aria-pressed="false">A+ <span>letra maior</span></button>
@@ -384,11 +450,12 @@ footer .dason span{opacity:.7;font-weight:400}
 <main id="conteudo">
 
 <section class="hero" id="topo">
+<span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
 <div class="wrap">
 <div>
 <h1><span class="eyebrow">Pilates clínico com fisioterapeuta · Marechal Deodoro/AL</span><span class="frase">Movimento que traz <em>felicidade</em> para cada fase da vida.</span></h1>
 <p class="lead">Aulas conduzidas pela fisioterapeuta, em turmas de até 4 pessoas, para você levantar, caminhar e viver o dia a dia com mais conforto, equilíbrio e autonomia.</p>
-<div class="ctas"><a class="btn btn-main" href="#comecar">Agendar avaliação gratuita</a><a class="btn btn-line" href="#pilates">Como funciona</a></div>
+<div class="ctas"><a class="btn btn-main mag" href="#comecar">Agendar avaliação gratuita</a><a class="btn btn-line" href="#pilates">Conheça o método</a></div>
 <a class="who" href="#neuclecia"><img src="m/neuclecia-avatar.webp" alt="" width="52" height="52"><span><b>Com Neuclécia Farias, a Kercinha</b><span>Fisioterapeuta · CREFITO-1 261906-F</span></span></a>
 </div>
 <div class="media">
@@ -416,41 +483,19 @@ footer .dason span{opacity:.7;font-weight:400}
 <div class="wrap">
 <div class="head reveal">
 <div><p class="kicker">Pilates clínico</p><h2 style="margin-top:12px">Exercício pensado <em>para o seu corpo</em>, não para a turma.</h2></div>
-<p>Pilates clínico é o método conduzido por fisioterapeuta: antes do primeiro exercício, ela avalia como você se movimenta, o que incomoda e o que você quer voltar a fazer. A aula parte daí, e muda junto com você.</p>
+<p>Pilates clínico é o método conduzido por fisioterapeuta: antes do primeiro exercício, ela avalia como você se movimenta, o que incomoda e o que você quer voltar a fazer. Escolha uma capacidade abaixo e veja, no corpo, o que acontece durante a prática.</p>
 </div>
-<div class="corpo reveal">
-<div class="fig" id="fig">
-<svg viewBox="0 0 200 420" aria-hidden="true">
-<g class="zonas">
-<ellipse class="zona" data-z="ombros" cx="100" cy="92" rx="56" ry="22"/>
-<rect class="zona" data-z="coluna" x="84" y="88" width="32" height="140" rx="16"/>
-<ellipse class="zona" data-z="resp" cx="100" cy="130" rx="40" ry="34"/>
-<ellipse class="zona" data-z="pernas" cx="100" cy="292" rx="46" ry="70"/>
-<ellipse class="zona" data-z="equil" cx="100" cy="398" rx="58" ry="16"/>
-</g>
-<g class="silh">
-<circle cx="100" cy="44" r="22"/>
-<path d="M92 66v12M108 66v12"/>
-<path d="M58 92c10-10 26-14 42-14s32 4 42 14"/>
-<path d="M58 92c-6 26-10 56-14 86M142 92c6 26 10 56 14 86"/>
-<path d="M70 100c-2 40 2 80 6 120M130 100c2 40-2 80-6 120"/>
-<path d="M76 220c-2 50-2 100 2 172M124 220c2 50 2 100-2 172"/>
-<path d="M100 236c-2 50-2 100-4 156M100 236c2 50 2 100 4 156"/>
-<path d="M76 220c8 10 40 10 48 0"/>
-<path d="M66 394h30M104 394h30"/>
-<path d="M100 92v128" stroke-dasharray="3 6" opacity=".5"/>
-</g>
-</svg>
-<button class="hot" type="button" data-a="ombros" style="left:70%;top:22%" aria-label="Pescoço e ombros"><i></i></button>
-<button class="hot" type="button" data-a="resp" style="left:40%;top:31%" aria-label="Respiração"><i></i></button>
-<button class="hot" type="button" data-a="coluna" style="left:50%;top:47%" aria-label="Coluna e postura"><i></i></button>
-<button class="hot" type="button" data-a="pernas" style="left:61%;top:70%" aria-label="Quadril e joelhos"><i></i></button>
-<button class="hot" type="button" data-a="equil" style="left:40%;top:94%" aria-label="Equilíbrio"><i></i></button>
+<div class="lab">
+<div class="stage reveal" id="stage">
+<img class="poster" src="m/corpo3d.webp" alt="Ilustração tridimensional da coluna, das costelas e da pelve" width="1040" height="1300">
+<span class="tagx">Ilustração educativa em 3D</span>
+<span class="lbl3d" id="lC">Cervical</span><span class="lbl3d" id="lT">Torácica</span><span class="lbl3d" id="lL">Lombar</span>
+<span class="hint" id="hint3d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 13V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Arraste para girar o corpo</span>
 </div>
-<div>
-<p class="kicker" style="margin-bottom:12px">Toque numa parte do corpo</p>
-<div class="areas" id="areas" role="group" aria-label="Partes do corpo"></div>
-<div class="ainfo" id="ainfo" aria-live="polite"></div>
+<div class="reveal">
+<p class="kicker" style="margin-bottom:12px">O que o Pilates trabalha</p>
+<ul class="cats" id="cats" role="group" aria-label="Capacidades do corpo"></ul>
+<div class="cinfo" id="cinfo" aria-live="polite"></div>
 </div>
 </div>
 <div class="aula stagger reveal">
@@ -458,6 +503,37 @@ footer .dason span{opacity:.7;font-weight:400}
 <div><b>Horários separados</b><p>Mulheres e homens têm horários próprios, para todo mundo ficar à vontade.</p></div>
 <div><b>Para cada fase</b><p>Muitos alunos têm mais de 60 anos. O Wilton, dos depoimentos, tem 87.</p></div>
 </div>
+</div>
+</section>
+
+<section class="movimento sec" id="movimento">
+<div class="wrap">
+<div class="reveal" style="max-width:48em"><p class="kicker">Pilates em movimento</p><h2 style="margin-top:12px">A prática real, <em>dentro do estúdio</em>.</h2><p class="lede">Nada de banco de imagens: estas são aulas e aparelhos do Felicitá. E, ao lado, o segredo dos aparelhos de Pilates, as molas.</p></div>
+<div class="mov">
+<div class="mola reveal">
+<h3>Como as molas ajudam</h3>
+<svg viewBox="0 0 400 210" aria-hidden="true">
+<defs><linearGradient id="trilho" x1="0" x2="1"><stop offset="0" stop-color="#8FAE6B" stop-opacity=".2"/><stop offset="1" stop-color="#8FAE6B" stop-opacity=".6"/></linearGradient></defs>
+<rect x="20" y="150" width="360" height="10" rx="5" fill="url(#trilho)"/>
+<rect x="24" y="96" width="16" height="66" rx="6" fill="#C7D6B8"/>
+<path id="spring" d="" fill="none" stroke="#F4DED6" stroke-width="3" stroke-linejoin="round"/>
+<g id="carro"><rect x="0" y="112" width="120" height="34" rx="10" fill="#F6F2EA"/><rect x="10" y="102" width="100" height="12" rx="6" fill="#E3EBD9"/><circle cx="22" cy="152" r="7" fill="#8FAE6B"/><circle cx="98" cy="152" r="7" fill="#8FAE6B"/></g>
+<rect x="360" y="70" width="12" height="92" rx="6" fill="#C7D6B8"/>
+<path id="seta" d="" stroke="#E7A58E" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text id="forca" x="200" y="40" text-anchor="middle" fill="#DCE6D2" font-family="Figtree,sans-serif" font-size="15" font-weight="600"></text>
+</svg>
+<div class="fase"><span id="fa1" class="on">Empurrar</span><span id="fa2">Voltar</span></div>
+<p id="molaTxt">Ao empurrar, a mola oferece resistência e o músculo trabalha. Ao voltar, ela controla o retorno: o movimento fica lento e seguro.</p>
+<ul><li><i>1</i><span><b>Resistência</b>Fortalece sem impacto nas articulações.</span></li><li><i>2</i><span><b>Assistência</b>Dá apoio nos movimentos mais difíceis.</span></li><li><i>3</i><span><b>Ajuste individual</b>A fisioterapeuta escolhe a carga certa para cada aluno.</span></li></ul>
+</div>
+<div class="reel reveal" id="reel">
+<figure class="clip"><video src="m/hero.mp4" poster="m/hero.webp" muted loop playsinline preload="none" aria-label="Aluna fazendo fortalecimento sentada, com halter"></video><figcaption><b>Força no dia a dia</b><span>Exercício sentado com halter</span></figcaption></figure>
+<figure class="clip"><video src="m/aparelhos.mp4" poster="m/aparelhos.webp" muted loop playsinline preload="none" aria-label="Aparelhos de Pilates do estúdio"></video><figcaption><b>Os aparelhos</b><span>Estrutura com molas e barras</span></figcaption></figure>
+<figure class="clip"><video src="m/aula-bike.mp4" poster="m/aula-bike.webp" muted loop playsinline preload="none" aria-label="Aluna pedalando na bicicleta do estúdio"></video><figcaption><b>Condicionamento</b><span>Bicicleta, no seu ritmo</span></figcaption></figure>
+<figure class="clip"><video src="m/acessorios.mp4" poster="m/acessorios.webp" muted loop playsinline preload="none" aria-label="Bolas, faixas elásticas e steps do estúdio"></video><figcaption><b>Acessórios</b><span>Bolas, faixas e steps</span></figcaption></figure>
+</div>
+</div>
+<p class="mov-note">Vídeos gravados no Felicitá, com autorização dos alunos.</p>
 </div>
 </section>
 
@@ -472,7 +548,7 @@ footer .dason span{opacity:.7;font-weight:400}
 
 <section class="quem sec" id="neuclecia">
 <div class="wrap">
-<figure class="foto reveal" style="margin:0"><img src="m/neuclecia.webp" alt="Neuclécia Farias, fisioterapeuta, sorrindo com o uniforme verde do estúdio" loading="lazy" width="900" height="1062"><figcaption>Neuclécia Farias, fisioterapeuta e responsável técnica do Felicitá</figcaption></figure>
+<figure class="foto reveal reveal-img" style="margin:0"><img src="m/neuclecia.webp" alt="Neuclécia Farias, fisioterapeuta, sorrindo com o uniforme verde do estúdio" loading="lazy" width="900" height="1062"><figcaption>Neuclécia Farias, fisioterapeuta e responsável técnica do Felicitá</figcaption></figure>
 <div>
 <div class="reveal">
 <p class="kicker">Quem cuida de você</p>
@@ -527,10 +603,9 @@ footer .dason span{opacity:.7;font-weight:400}
 <div class="wrap">
 <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div><p class="kicker">O espaço</p><h2 style="margin-top:12px">Um estúdio pequeno, <em>de propósito</em>.</h2></div><p style="color:var(--mute);max-width:24em">Poucos alunos por vez, aparelhos ao alcance e tudo pensado para você se sentir em casa.</p></div>
 <div class="gal reveal">
-<figure class="g1"><button class="zoom" type="button" aria-label="Ampliar foto da sala de aparelhos" data-src="m/sala-aparelhos.webp" data-cap="Sala de aparelhos"><img src="m/sala-aparelhos.webp" alt="Sala de aparelhos com bicicleta, esteira e aparelho de Pilates" loading="lazy" width="1200" height="836"></button><figcaption>Sala de aparelhos</figcaption></figure>
-<figure class="g2"><video id="vBike" src="m/aula-bike.mp4" poster="m/aula-bike.webp" muted loop playsinline preload="none" width="540" height="968" aria-label="Aluna pedalando na bicicleta do estúdio"></video><figcaption>Aula real</figcaption></figure>
-<figure class="g3"><div class="vbox" style="aspect-ratio:auto;border-radius:0"><video id="vT" src="m/tour.mp4" poster="m/tour.webp" preload="none" playsinline muted width="720" height="1292" aria-label="Tour em vídeo pelo estúdio"></video><button class="play" data-v="vT" type="button" aria-label="Assistir ao tour pelo estúdio"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="#24361C" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></button></div><figcaption>Tour pelo estúdio</figcaption></figure>
-<figure class="g4"><button class="zoom" type="button" aria-label="Ampliar foto da sala de aulas" data-src="m/sala-tatame.webp" data-cap="Sala de aulas com tatames"><img src="m/sala-tatame.webp" alt="Sala de aulas com tatames coloridos e acessórios" loading="lazy" width="1200" height="537"></button><figcaption>Sala de aulas</figcaption></figure>
+<figure class="g1 reveal-img"><button class="zoom" type="button" aria-label="Ampliar foto da sala de aparelhos" data-src="m/sala-aparelhos.webp" data-cap="Sala de aparelhos"><img src="m/sala-aparelhos.webp" alt="Sala de aparelhos com bicicleta, esteira e aparelho de Pilates" loading="lazy" width="1200" height="836"></button><figcaption>Sala de aparelhos</figcaption></figure>
+<figure class="g3 reveal-img"><div class="vbox" style="aspect-ratio:auto;border-radius:0"><video id="vT" src="m/tour.mp4" poster="m/tour.webp" preload="none" playsinline muted width="720" height="1292" aria-label="Tour em vídeo pelo estúdio"></video><button class="play" data-v="vT" type="button" aria-label="Assistir ao tour pelo estúdio"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="#24361C" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></button></div><figcaption>Tour pelo estúdio</figcaption></figure>
+<figure class="g4 reveal-img"><button class="zoom" type="button" aria-label="Ampliar foto da sala de aulas" data-src="m/sala-tatame.webp" data-cap="Sala de aulas com tatames"><img src="m/sala-tatame.webp" alt="Sala de aulas com tatames coloridos e acessórios" loading="lazy" width="1200" height="537"></button><figcaption>Sala de aulas</figcaption></figure>
 </div>
 </div>
 </section>
@@ -603,7 +678,8 @@ footer .dason span{opacity:.7;font-weight:400}
 </div>
 </footer>
 
-<div class="nudge" id="nudge" role="status"><button class="x" type="button" id="nudgeX" aria-label="Dispensar">×</button>Tem alguma dúvida sobre as aulas? Eu respondo na hora.<br><button class="go" type="button" id="nudgeGo">Conversar com a Feli</button></div>
+<aside class="invite" id="invite" aria-label="Convite" aria-hidden="true"><button class="x" type="button" id="invX" aria-label="Fechar convite">×</button><div class="ph" id="invPh"></div><div class="bd"><h3 id="invT"></h3><p id="invP"></p><div class="row" id="invRow"></div></div></aside>
+<nav class="mbar" id="mbar" aria-label="Atalhos de contato"><a class="ag" href="#comecar">Agendar avaliação gratuita</a><a class="wz" id="mbarWa" href="https://wa.me/5582999025610" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm5.9 15.5c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></nav>
 <button class="feli-btn" id="feliBtn" type="button" aria-expanded="false" aria-controls="feli"><span class="av" aria-hidden="true">F</span><span class="lbl">Fale com a Feli</span></button>
 <section class="feli" id="feli" role="dialog" aria-label="Feli, assistente virtual do Felicitá">
 <div class="fhead"><span class="av" aria-hidden="true">F</span><p><strong>Feli</strong><br><small>Assistente virtual · respostas automáticas</small></p><button class="fclose" id="feliClose" type="button" aria-label="Fechar assistente">×</button></div>
@@ -636,7 +712,7 @@ const mb=$('menuBtn'),nav=$('nav');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 const hello='Olá! Vim pelo site do Felicitá e gostaria de mais informações.';
-$('waMain').href=wa(hello);$('waFab').href=wa(hello);
+$('waMain').href=wa(hello);$('waFab').href=wa(hello);$('mbarWa').href=wa(hello);
 
 /* título com entrada palavra a palavra */
 const fr=document.querySelector('.hero .frase');
@@ -660,20 +736,6 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 /* números que contam */
 const countUp=el=>{const to=+el.dataset.count;if(rm.matches||to===0){el.textContent=to;return}const from=el.hasAttribute('data-nofmt')?to-9:0;const t0=performance.now();const d=1200;const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 
-/* mapa do corpo */
-const A={
-ombros:{l:'Pescoço e ombros',t:'Mobilidade e força para ombros e pescoço, com atenção às tensões que se acumulam na rotina.',d:'Pentear o cabelo, pegar algo no alto do armário, virar o pescoço para olhar para trás.'},
-resp:{l:'Respiração',t:'Respiração coordenada com o movimento, base do método, para ganhar consciência do corpo e relaxar.',d:'Terminar o dia, e a aula, mais leve do que chegou.'},
-coluna:{l:'Coluna e postura',t:'Fortalecimento da musculatura que sustenta a coluna e treino do alinhamento nos movimentos do dia a dia.',d:'Ficar sentado ou em pé por mais tempo, carregar sacolas, cuidar da casa.'},
-pernas:{l:'Quadril e joelhos',t:'Força nas pernas e no quadril, com exercícios adaptados à sua condição e ao seu ritmo.',d:'Levantar da cadeira, subir escada, entrar e sair do carro.'},
-equil:{l:'Equilíbrio',t:'Treino de equilíbrio e de reação, sempre com a fisioterapeuta por perto e com segurança.',d:'Caminhar na rua, no mercado e em casa com mais confiança.'}};
-const keys=Object.keys(A);const areas=$('areas'),ainfo=$('ainfo');
-areas.innerHTML=keys.map(k=>`<button class="area" type="button" data-a="${k}" aria-pressed="false">${A[k].l}</button>`).join('');
-const pickA=k=>{const a=A[k];document.querySelectorAll('.corpo [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===k));document.querySelectorAll('.zona').forEach(z=>z.classList.toggle('on',z.dataset.z===k));
- ainfo.innerHTML=`<div class="fade-in"><h3>${a.l}</h3><p class="t">${a.t}</p><div class="dia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A5513E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 16c3-6 7-8 16-9"/><circle cx="20" cy="7" r="1.5" fill="#A5513E"/></svg><div><b>No dia a dia</b>${a.d}</div></div><a class="btn btn-main" href="${wa('Olá! Vi no site do Felicitá e quero cuidar de: '+a.l.toLowerCase()+'. Gostaria de agendar a avaliação gratuita.')}" target="_blank" rel="noopener">Quero cuidar disso</a><p class="fine">O plano de cada aluno é definido na avaliação. Isto não é diagnóstico nem promessa de resultado.</p></div>`;track('corpo_area',{area:k})};
-document.querySelector('.corpo').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)pickA(b.dataset.a)});
-pickA('coluna');
-
 /* pequenas felicidades */
 const J=['Levantar da cadeira sem esforço','Carregar o neto no colo','Caminhar sem medo de cair','Sair da aula mais leve','Dormir melhor depois de um dia cheio','Rir e fazer amigos na aula','Cuidar da casa com disposição','Subir a escada no seu ritmo'];
 $('marq').innerHTML=[...J,...J].map((j,i)=>`<li${i>=J.length?' aria-hidden="true"':''}>${j}</li>`).join('');
@@ -695,11 +757,7 @@ tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.
 showTab(0);
 
 /* vídeos com botão de play */
-document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const v=$(b.dataset.v);document.querySelectorAll('video').forEach(o=>{if(o!==v&&o!==hv&&o.id!=='vBike')o.pause()});v.preload='auto';v.controls=true;if(v.id!=='vT')v.muted=false;b.style.display='none';v.play().then(()=>track('video_play',{video:v.id})).catch(()=>{b.style.display=''});}));
-/* aula real: toca sozinha, sem som, só quando aparece na tela */
-const vb=$('vBike');
-new IntersectionObserver(es=>es.forEach(x=>{if(rm.matches)return;if(x.isIntersecting){vb.preload='auto';vb.play().catch(()=>{})}else vb.pause()}),{threshold:.35}).observe(vb);
-
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const v=$(b.dataset.v);document.querySelectorAll('.vbox video').forEach(o=>{if(o!==v)o.pause()});v.preload='auto';v.controls=true;if(v.id!=='vT')v.muted=false;b.style.display='none';v.play().then(()=>track('video_play',{video:v.id})).catch(()=>{b.style.display=''});}));
 /* foto ampliada */
 const lb=$('lb');
 document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{$('lbImg').src=b.dataset.src;$('lbImg').alt=b.querySelector('img').alt;$('lbCap').textContent=b.dataset.cap;lb.showModal()}));
@@ -752,7 +810,7 @@ const say=(h,qr)=>{log.querySelector('.typing')?.remove();const d=document.creat
 const typing=()=>{if(log.querySelector('.typing'))return;const t=document.createElement('div');t.className='typing';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);scroll()};
 const me=t=>{const d=document.createElement('div');d.className='b me';d.textContent=t;log.appendChild(d);hist.push({de:'visitante',texto:t});scroll()};
 const MENU=['Pilates','Valores','Avaliação gratuita','Tratamentos','Para alguém da família','Endereço'];
-const openF=()=>{hideNudge(true);fp.classList.add('open');fb.setAttribute('aria-expanded',true);if(!started){started=true;track('feli_aberta');say('Olá! Eu sou a Feli, assistente virtual do Felicitá. Respondo dúvidas e ajudo você a marcar a avaliação gratuita. O que você procura?',MENU)}$('fin').focus()};
+const openF=()=>{hideInvite(true);fp.classList.add('open');fb.setAttribute('aria-expanded',true);if(!started){started=true;track('feli_aberta');say('Olá! Eu sou a Feli, assistente virtual do Felicitá. Respondo dúvidas e ajudo você a marcar a avaliação gratuita. O que você procura?',MENU)}$('fin').focus()};
 const closeF=()=>{fp.classList.remove('open');fb.setAttribute('aria-expanded',false);fb.focus()};
 fb.addEventListener('click',()=>fp.classList.contains('open')?closeF():openF());$('feliClose').addEventListener('click',closeF);$('askFeli').addEventListener('click',openF);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fp.classList.contains('open'))closeF()});
@@ -792,16 +850,75 @@ const respond=t=>{typing();setTimeout(()=>handle(t),rm.matches?50:550)};
 log.addEventListener('click',e=>{const b=e.target.closest('.qr button');if(b){b.parentElement.remove();me(b.textContent);respond(b.textContent)}});
 $('fform').addEventListener('submit',e=>{e.preventDefault();const i=$('fin'),t=i.value.trim();if(!t)return;i.value='';me(t);respond(t)});
 
-/* convite discreto da Feli: aparece uma vez, depois de um tempo navegando */
-const nd=$('nudge');let nudged=false;try{nudged=sessionStorage.getItem('felicita-nudge')==='1'}catch(e){}
-const hideNudge=forever=>{nd.classList.remove('show');if(forever){nudged=true;try{sessionStorage.setItem('felicita-nudge','1')}catch(e){}}};
-const maybeNudge=()=>{if(nudged||fp.classList.contains('open'))return;nd.classList.add('show');nudged=true;try{sessionStorage.setItem('felicita-nudge','1')}catch(e){}setTimeout(()=>hideNudge(false),12000)};
-setTimeout(()=>{if(scrollY>innerHeight*1.2)maybeNudge();else addEventListener('scroll',function f(){if(scrollY>innerHeight*1.2){removeEventListener('scroll',f);maybeNudge()}},{passive:true})},25000);
-$('nudgeX').addEventListener('click',()=>hideNudge(true));$('nudgeGo').addEventListener('click',openF);
+/* corpo em 3D: carrega só quando a seção se aproxima */
+const C3={
+postura:{l:'Postura e alinhamento',t:'A coluna tem três curvas naturais: cervical, torácica e lombar. No Pilates, você aprende a perceber e organizar essas curvas, buscando o alinhamento com menos esforço.',a:'Exercícios de alinhamento no tatame e nos aparelhos',d:'Sentar, ficar em pé e carregar peso com mais consciência.'},
+mobilidade:{l:'Mobilidade',t:'A coluna se move vértebra por vértebra. Movimentos lentos e controlados, como o rolamento, trabalham essa articulação de cima para baixo e de baixo para cima.',a:'Rolamento da coluna e articulação segmento a segmento',d:'Abaixar para pegar algo no chão, com controle.'},
+flexibilidade:{l:'Flexibilidade',t:'Inclinações e rotações alongam a musculatura ao redor da coluna e do tronco, sempre dentro da amplitude que o seu corpo permite naquele dia.',a:'Inclinações laterais e rotações do tronco',d:'Virar o corpo para olhar para trás, alcançar algo ao lado.'},
+fortalecimento:{l:'Fortalecimento',t:'O centro de força, formado pelos músculos profundos do abdômen e das costas, é trabalhado para dar sustentação à coluna durante os movimentos.',a:'Estabilização com molas, faixas e pesos leves',d:'Carregar sacolas, levantar da cadeira, cuidar da casa.'},
+equilibrio:{l:'Equilíbrio',t:'Com o centro ativo e a pelve organizada, o corpo encontra o seu eixo. O treino de equilíbrio é feito com segurança e com a fisioterapeuta por perto.',a:'Exercícios de base, apoio e transferência de peso',d:'Caminhar na rua e em casa com mais confiança.'},
+consciencia:{l:'Consciência corporal',t:'A respiração guia o movimento: ao inspirar, as costelas se expandem e o diafragma desce. Perceber isso ajuda a mover o corpo com atenção e calma.',a:'Respiração coordenada com cada exercício',d:'Terminar a aula, e o dia, mais leve.'}};
+const ck=Object.keys(C3);const cats=$('cats'),cinfo=$('cinfo'),stage=$('stage');let corpo=null,cur='postura';
+cats.innerHTML=ck.map((k,i)=>`<li><button class="cat" type="button" data-c="${k}" aria-pressed="false"><i>0${i+1}</i>${C3[k].l}</button></li>`).join('');
+const pickC=(k,user)=>{cur=k;const c=C3[k];cats.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));
+ cinfo.innerHTML=`<div class="fade-in"><h3>${c.l}</h3><p class="t">${c.t}</p><div class="rows"><div class="row"><b>Na aula</b><span>${c.a}</span></div><div class="row"><b>No dia a dia</b><span>${c.d}</span></div></div><a class="btn btn-main mag" href="${wa('Olá! Vi no site do Felicitá e quero trabalhar '+c.l.toLowerCase()+'. Gostaria de agendar a avaliação gratuita.')}" target="_blank" rel="noopener">Quero trabalhar isso</a><p class="fine">Ilustração educativa. O plano de cada aluno é definido na avaliação; não é diagnóstico nem promessa de resultado.</p></div>`;
+ stage.classList.toggle('show-lbl',k==='postura'&&!!corpo);if(corpo)corpo.setMode(k);if(user)track('corpo_categoria',{categoria:k});bindMag(cinfo)};
+cats.addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)pickC(b.dataset.c,true)});
+pickC('postura');
+const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
+if(hasGL){const lo=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;lo.disconnect();
+ import('./js/corpo3d.js').then(m=>{corpo=m.iniciarCorpo3D(stage,{reduceMotion:()=>rm.matches,labels:{C:$('lC'),T:$('lT'),L:$('lL')}});stage.classList.add('ready');corpo.setMode(cur);stage.classList.toggle('show-lbl',cur==='postura');
+ stage.addEventListener('pointerdown',()=>{$('hint3d').style.opacity=0},{once:true})}).catch(()=>{})},{rootMargin:'300px'});lo.observe(stage)}
+else{$('hint3d').style.display='none'}
+
+/* molas: animação explicativa, só quando visível */
+const spr=$('spring'),car=$('carro'),seta=$('seta'),forca=$('forca'),fa1=$('fa1'),fa2=$('fa2');let molaOn=false,mt0=performance.now();
+const drawMola=x=>{const a=40,b=x,n=14,amp=14,y=128;let d=`M${a} ${y}`;for(let i=1;i<=n;i++){const px=a+(b-a)*i/n;d+=` L${px.toFixed(1)} ${y+(i===n?0:(i%2?-amp:amp))}`}spr.setAttribute('d',d);car.setAttribute('transform',`translate(${x} 0)`)};
+const molaLoop=now=>{if(!molaOn)return;const t=((now-mt0)/1000)%5;const push=t<2.5;const p=push?t/2.5:1-(t-2.5)/2.5;const e=p*p*(3-2*p);const x=110+e*120;drawMola(x);
+ fa1.classList.toggle('on',push);fa2.classList.toggle('on',!push);
+ const ax=x+130;seta.setAttribute('d',push?`M${ax+40} 129 L${ax+4} 129 M${ax+14} 121 L${ax+4} 129 L${ax+14} 137`:`M${x-6} 90 L${x+40} 90`);
+ forca.textContent=push?'Você empurra · a mola resiste':'A mola controla o retorno';requestAnimationFrame(molaLoop)};
+drawMola(150);forca.textContent='Você empurra · a mola resiste';
+new IntersectionObserver(es=>es.forEach(x=>{const on=x.isIntersecting&&!rm.matches;if(on&&!molaOn){molaOn=true;mt0=performance.now();requestAnimationFrame(molaLoop)}else if(!on)molaOn=false}),{threshold:.2}).observe(document.querySelector('.mola'));
+
+/* vídeos reais: tocam sem som quando aparecem; com movimento reduzido, só ao tocar */
+document.querySelectorAll('#reel video').forEach(v=>{
+ if(rm.matches){const b=document.createElement('button');b.className='pp';b.type='button';b.setAttribute('aria-label','Reproduzir vídeo');b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="#24361C" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>';b.onclick=()=>{v.preload='auto';v.paused?v.play():v.pause()};v.parentElement.appendChild(b);return}
+ new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v)});
+
+/* abertura: rápida, uma vez por visita, toque para pular */
+const intro=$('intro');let seen=false;try{seen=sessionStorage.getItem('felicita-intro')==='1'}catch(e){}
+const endIntro=()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),800)};
+if(seen||rm.matches)intro.remove();else{try{sessionStorage.setItem('felicita-intro','1')}catch(e){}intro.addEventListener('click',endIntro);setTimeout(endIntro,1500)}
+
+/* botões magnéticos (só com mouse) */
+const fine=matchMedia('(pointer:fine)');
+function bindMag(scope){if(!matchMedia('(pointer:fine)').matches||rm.matches)return;(scope||document).querySelectorAll('.mag').forEach(b=>{if(b._m)return;b._m=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})})}
+bindMag();
+/* profundidade no topo: o vídeo acompanha o mouse */
+const media=document.querySelector('.hero .media');
+if(fine.matches&&!rm.matches)document.querySelector('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;media.style.transform=`translate(${x*-14}px,${y*-10}px)`});
+
+/* barra de agendamento no celular: aparece depois do topo */
+const mbar=$('mbar');const topo=$('topo');
+new IntersectionObserver(es=>es.forEach(x=>mbar.classList.toggle('show',!x.isIntersecting)),{threshold:0}).observe(topo);
+
+/* convite: no máximo um por visita, contextual, fácil de fechar */
+const inv=$('invite');let invited=false;try{invited=sessionStorage.getItem('felicita-convite')==='1'}catch(e){}
+let viuEspaco=false;new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)viuEspaco=true}),{threshold:.3}).observe($('espaco'));
+const hideInvite=forever=>{inv.classList.remove('show');inv.setAttribute('aria-hidden','true');if(forever){invited=true;try{sessionStorage.setItem('felicita-convite','1')}catch(e){}}};
+const showInvite=()=>{if(invited||fp.classList.contains('open')||step>0)return;invited=true;try{sessionStorage.setItem('felicita-convite','1')}catch(e){}
+ const c=viuEspaco?{t:'Dê o primeiro passo para cuidar de você',p:'A avaliação é gratuita e acontece antes de qualquer exercício.',img:'m/neuclecia.webp',b:[['Agendar avaliação','#comecar','btn-main']]}:{t:'Conheça nossa estrutura',p:'Aparelhos, acessórios e turmas de até 4 pessoas, em Cabreiras.',img:'m/sala-aparelhos.webp',b:[['Ver o espaço','#espaco','btn-dark'],['Agendar','#comecar','btn-line']]};
+ $('invT').textContent=c.t;$('invP').textContent=c.p;$('invPh').style.backgroundImage=`url(${c.img})`;$('invRow').innerHTML=c.b.map(x=>`<a class="btn ${x[2]}" href="${x[1]}">${x[0]}</a>`).join('');
+ inv.classList.add('show');inv.setAttribute('aria-hidden','false');track('convite_exibido',{tipo:viuEspaco?'agendar':'estrutura'})};
+$('invX').addEventListener('click',()=>hideInvite(true));inv.addEventListener('click',e=>{if(e.target.closest('#invRow a'))hideInvite(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inv.classList.contains('show'))hideInvite(true)});
+let engaged=false;setTimeout(()=>{engaged=true},40000);
+addEventListener('scroll',function f(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);if(engaged&&p>.45){removeEventListener('scroll',f);showInvite()}},{passive:true});
 
 /* animações de entrada */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal,.reveal-img').forEach(el=>io.observe(el));
 }
 </script>
 </body>
