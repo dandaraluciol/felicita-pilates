@@ -3,6 +3,7 @@
    coluna com 24 vértebras articuladas, sacro, costelas, esterno, crânio, pelve,
    fêmures, diafragma e musculatura profunda. Cada categoria anima o modelo (4D). */
 import * as THREE from './three.module.min.js';
+import { RoomEnvironment } from './room-env.js';
 
 export function iniciarCorpo3D(container, opts = {}) {
   const reduce = opts.reduceMotion || (() => false);
@@ -20,16 +21,18 @@ export function iniciarCorpo3D(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(30, W() / H(), 0.1, 100);
   camera.position.set(0, 0.6, 21);
 
-  /* luz suave, de estúdio */
-  scene.add(new THREE.HemisphereLight(0xfff7ec, 0x6f7f5e, 1.25));
-  const key = new THREE.DirectionalLight(0xfff1dc, 2.1); key.position.set(5, 8, 9); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xc8dcb4, 1.4); rim.position.set(-7, 3, -8); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0xf4ded6, 0.6); fill.position.set(-4, -3, 6); scene.add(fill);
+  /* luz de estúdio: ambiente suave refletido + chave quente + recorte verde */
+  try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55; pm.dispose(); } catch (e) {}
+  renderer.toneMappingExposure = 1.0;
+  scene.add(new THREE.HemisphereLight(0xfff7ec, 0x5d6e50, 0.7));
+  const key = new THREE.DirectionalLight(0xffeedb, 2.2); key.position.set(6, 9, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbcd3a8, 1.8); rim.position.set(-8, 4, -9); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xf2dccf, 0.45); fill.position.set(-5, -3, 7); scene.add(fill);
 
   /* materiais */
-  const bone = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.55, metalness: 0.02 });
+  const bone = new THREE.MeshPhysicalMaterial({ color: 0xf0e6d4, roughness: 0.46, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.5, sheen: 0.6, sheenRoughness: 0.7, sheenColor: new THREE.Color(0xfff4e2) });
   const boneHi = bone.clone();
-  const disc = new THREE.MeshStandardMaterial({ color: 0xb9cfa5, roughness: 0.4, transparent: true, opacity: 0.9 });
+  const disc = new THREE.MeshPhysicalMaterial({ color: 0xd6c29c, roughness: 0.28, transmission: 0.0, clearcoat: 0.8, clearcoatRoughness: 0.2, transparent: true, opacity: 0.92 });
   const muscle = new THREE.MeshStandardMaterial({ color: 0xc0705a, roughness: 0.45, transparent: true, opacity: 0.0, depthWrite: false, emissive: 0x7a2c1c, emissiveIntensity: 0.0 });
   const core = new THREE.MeshStandardMaterial({ color: 0xd88a6f, roughness: 0.5, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide, emissive: 0x8a3a26, emissiveIntensity: 0.0 });
   const diaMat = new THREE.MeshStandardMaterial({ color: 0xe7a58e, roughness: 0.5, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
